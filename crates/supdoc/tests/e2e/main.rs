@@ -84,6 +84,8 @@ fn permissions_restrict_this_user(test: &str) -> bool {
 }
 
 #[cfg(test)]
+mod atomicity;
+#[cfg(test)]
 mod code_blocks;
 #[cfg(test)]
 mod code_blocks_css;
@@ -147,8 +149,16 @@ mod paths;
 #[cfg(test)]
 mod resolve;
 #[cfg(test)]
+mod secret_matrix;
+#[cfg(test)]
+mod signals;
+#[cfg(test)]
+mod tool_env;
+#[cfg(test)]
 mod trust;
 #[cfg(test)]
 mod update_version;
 #[cfg(test)]
 mod upgrade;
+#[cfg(test)]
+mod walk_evasion;
