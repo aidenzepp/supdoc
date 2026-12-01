@@ -195,8 +195,7 @@ fn real_file(path: &AbsolutePath) -> PathBuf {
 fn unsupported(path: AbsolutePath, real: &Path, languages: &Languages) -> ReadError {
     let extension = real
         .extension()
-        .map(|extension| extension.to_string_lossy().into_owned())
-        .unwrap_or_default();
+        .map_or_default(|extension| extension.to_string_lossy().into_owned());
     let mut supported: Vec<&'static str> = languages
         .iter()
         .flat_map(|cartridge| cartridge.extensions().iter().copied())

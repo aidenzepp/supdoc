@@ -563,8 +563,7 @@ mod tests {
                 } else {
                     let after = subcommand
                         .get_after_help()
-                        .map(ToString::to_string)
-                        .unwrap_or_default();
+                        .map_or_default(ToString::to_string);
                     leaves.push((name, after));
                 }
             }
@@ -585,8 +584,7 @@ mod tests {
     fn top_level_help_has_three_examples() {
         let after_help = Cli::command()
             .get_after_help()
-            .map(ToString::to_string)
-            .unwrap_or_default();
+            .map_or_default(ToString::to_string);
         let examples = example_lines(&after_help)
             .filter(|line| !line.contains("--json"))
             .count();
@@ -645,10 +643,7 @@ mod tests {
                     check(subcommand, &path);
                     continue;
                 }
-                let about = subcommand
-                    .get_about()
-                    .map(ToString::to_string)
-                    .unwrap_or_default();
+                let about = subcommand.get_about().map_or_default(ToString::to_string);
                 assert!(
                     about.contains("read-only") || about.contains("writes"),
                     "`{path}` about should say `read-only` or `writes`: {about}"

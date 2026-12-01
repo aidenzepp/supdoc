@@ -782,8 +782,7 @@ fn pylint_comment_naming_more_than_messages_is_not_run_with_wording_true_for_eac
         );
         let message = at(&json, "/findings/0/message")
             .as_str()
-            .map(str::to_owned)
-            .unwrap_or_default();
+            .map_or_default(str::to_owned);
         assert!(
             message.contains("can't confirm pylint still lints the block")
                 && !message.contains("whole block"),
@@ -791,8 +790,7 @@ fn pylint_comment_naming_more_than_messages_is_not_run_with_wording_true_for_eac
         );
         let help = at(&json, "/findings/0/help")
             .as_str()
-            .map(str::to_owned)
-            .unwrap_or_default();
+            .map_or_default(str::to_owned);
         assert!(
             help.contains("`W0511` for `fixme`") && help.contains("lint(off: <reason>)"),
             "{body:?}: {help}"

@@ -287,8 +287,7 @@ const LINT_GROUPS: [&str; 22] = [
 #[must_use]
 pub(crate) fn cargo_lints(root: &Path) -> Vec<OsString> {
     read_inside(&path::beneath(root, &fixed::CARGO_TOML), root)
-        .map(|text| lints_in(&text))
-        .unwrap_or_default()
+        .map_or_default(|text| lints_in(&text))
 }
 
 /// The lint flags `text`, a `Cargo.toml`, sets, by [`cargo_lints`]' rules.

@@ -28,8 +28,7 @@ impl State {
     /// The lines of the trust store, empty when it doesn't exist.
     fn roots(&self) -> Vec<String> {
         std::fs::read_to_string(self.path().join("supdoc/trusted-roots"))
-            .map(|text| text.lines().map(str::to_owned).collect())
-            .unwrap_or_default()
+            .map_or_default(|text| text.lines().map(str::to_owned).collect())
     }
 }
 

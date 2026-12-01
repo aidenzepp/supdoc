@@ -968,8 +968,7 @@ impl CodeBlocks {
             .modes
             .iter()
             .find(|(name, _)| *name == tool)
-            .map(|(_, mode)| *mode)
-            .unwrap_or_default()
+            .map_or_default(|(_, mode)| *mode)
     }
 
     /// The Rust `edition` key, when written.

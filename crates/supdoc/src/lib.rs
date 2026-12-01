@@ -309,7 +309,6 @@ pub mod testing;
 /// Runs the `supdoc` command with the process's arguments and environment.
 ///
 /// The `supdoc` binary is this one call.
-#[must_use]
 pub fn main() -> std::process::ExitCode {
     std::process::ExitCode::from(process::exit_code())
 }
