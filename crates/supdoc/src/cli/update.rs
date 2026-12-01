@@ -482,8 +482,7 @@ impl ChangeRow {
             state: link.map_or(LinkState::Obsolete, |link| link.state),
             key: key.clone(),
             locations: link
-                .map(|link| link.locations.iter().map(LinkLocationJson::from).collect())
-                .unwrap_or_default(),
+                .map_or_default(|link| link.locations.iter().map(LinkLocationJson::from).collect()),
             moved_from: link.and_then(|link| link.moved_from.clone()),
             uses: false,
         }

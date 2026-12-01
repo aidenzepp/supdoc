@@ -37,13 +37,11 @@ pub(in super::super) fn blocks(
         .flat_map(MarkdownRegion::ranges)
         .filter_map(|range| jsdoc_run(text, range.start_byte..range.end_byte))
         .collect();
-    let mut examples: Vec<_> = file_tag(file)
-        .map(|tag| {
-            runs.iter()
-                .flat_map(|(run, markdown)| examples(run, markdown, &tag, &locate))
-                .collect()
-        })
-        .unwrap_or_default();
+    let mut examples: Vec<_> = file_tag(file).map_or_default(|tag| {
+        runs.iter()
+            .flat_map(|(run, markdown)| examples(run, markdown, &tag, &locate))
+            .collect()
+    });
     let mut blocks = blocks_of_runs(file, runs, &locate)?;
     blocks.append(&mut examples);
     blocks.sort_by_key(|block| block.fence.range.start);

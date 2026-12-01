@@ -500,8 +500,7 @@ pub(crate) fn verified(stderr: &[u8]) -> Result<String, String> {
     let first = text.lines().next().unwrap_or_default();
     let digits: String = first
         .split_once(VERSION_MARK)
-        .map(|(_, rest)| rest.chars().take_while(char::is_ascii_digit).collect())
-        .unwrap_or_default();
+        .map_or_default(|(_, rest)| rest.chars().take_while(char::is_ascii_digit).collect());
     let number = (digits.len() >= 5)
         .then(|| digits.parse::<u64>().ok())
         .flatten()

@@ -75,8 +75,7 @@ fn message(finding: &Finding) -> String {
     let mut letters = help.chars();
     let help: String = letters
         .next()
-        .map(|first| first.to_uppercase().chain(letters).collect())
-        .unwrap_or_default();
+        .map_or_default(|first| first.to_uppercase().chain(letters).collect());
     let separator = if finding.message.ends_with('.') {
         " "
     } else {

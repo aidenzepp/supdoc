@@ -281,8 +281,7 @@ impl Config {
             line_endings: self
                 .line_endings
                 .as_ref()
-                .map(|(value, _)| *value)
-                .unwrap_or_default(),
+                .map_or_default(|(value, _)| *value),
         }
     }
 

@@ -241,12 +241,11 @@ pub(crate) fn evaluate(
                 let stale = doc
                     .as_ref()
                     .and_then(|(_, text)| text.as_ref())
-                    .map(|text| {
+                    .map_or_default(|text| {
                         let line_endings = config.hash_settings().line_endings;
                         let expected = excerpt::expected(&parts, line_endings);
                         excerpt::stale(block, text, &expected, line_endings)
-                    })
-                    .unwrap_or_default();
+                    });
                 outcome = Some(if stale.is_empty() {
                     Excerpt::Current
                 } else {
@@ -4317,7 +4316,7 @@ fn run_formatter(
         externs: &[],
         fragment: record.fragment,
     });
-    let vars = rust.map(|rust| rust.toolchain.env()).unwrap_or_default();
+    let vars = rust.map_or_default(|rust| rust.toolchain.env());
     let tombi_vars = record.tombi.as_ref().map(tombi::Project::vars);
     let extra: Vec<(&str, &OsStr)> = vars
         .iter()
@@ -7852,8 +7851,7 @@ mod tests {
                         "--config hard_tabs=false,tab_spaces=4,max_width=84,fn_call_width=80{}",
                         at([0, 70, 18, 35, 60, 60, 50, 50])
                             .split_once(",attr")
-                            .map(|(_, rest)| format!(",attr{rest}"))
-                            .unwrap_or_default()
+                            .map_or_default(|(_, rest)| format!(",attr{rest}"))
                     ),
                 ),
             ] {
