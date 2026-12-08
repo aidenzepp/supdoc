@@ -1,0 +1,733 @@
+    Checking supdoc v0.4.0 (/Users/sterling/Documents/dev/workspaces/personal/supdoc/work/v5-p4b/crates/supdoc)
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/path.rs:528:10
+    |
+528 |     base.join(tail)
+    |          ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+    = note: requested on the command line with `-W clippy::disallowed-methods`
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/path.rs:635:13
+    |
+635 |         dir.join(&self.0)
+    |             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/path.rs:659:23
+    |
+659 |     let dot_git = dir.join(".git");
+    |                       ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/path.rs:675:39
+    |
+675 |     std::fs::symlink_metadata(git_dir.join("HEAD"))
+    |                                       ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/path.rs:677:38
+    |
+677 |         && std::fs::metadata(git_dir.join("objects")).is_ok_and(|metadata| metadata.is_dir())
+    |                                      ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/path.rs:678:38
+    |
+678 |         && std::fs::metadata(git_dir.join("refs")).is_ok_and(|metadata| metadata.is_dir())
+    |                                      ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::PathBuf::push`
+   --> crates/supdoc/src/path.rs:737:22
+    |
+737 |                 base.push(component.as_os_str());
+    |                      ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::PathBuf::push`
+   --> crates/supdoc/src/config/chain.rs:317:15
+    |
+317 |         entry.push(component);
+    |               ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/config/chain.rs:337:39
+    |
+337 |     let suggested = extends.as_path().join(CONFIG_FILE_NAME);
+    |                                       ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/config/confine.rs:75:38
+   |
+75 |         real_location_within(&parent.join(pointee), next)?
+   |                                      ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/config/confine.rs:81:52
+   |
+81 |             .fold(real_existing, |real, name| real.join(name)),
+   |                                                    ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/config/confine.rs:235:38
+    |
+235 |             .map(|beneath| dir.given.join(beneath))
+    |                                      ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/config/mod.rs:42:35
+   |
+42 |     std::fs::symlink_metadata(dir.join(CONFIG_FILE_NAME))
+   |                                   ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/scan/walk.rs:165:89
+    |
+165 |             file: ignore::gitignore::gitconfig_excludes_path().map(|file| cwd.as_path().join(file)),
+    |                                                                                         ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/scan/ignore.rs:349:52
+    |
+349 |             .map(|(canonical, relative)| canonical.join(relative));
+    |                                                    ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/scan/ignore.rs:400:79
+    |
+400 |                     .filter_map(|file| AbsolutePath::new(&level.dir.as_path().join(file.path())))
+    |                                                                               ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/scan/ignore.rs:544:52
+    |
+544 |             path: AbsolutePath::new(&dir.as_path().join(file.path()))?,
+    |                                                    ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/scan/ignore.rs:582:24
+    |
+582 |         let path = dir.join(file.path());
+    |                        ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/scan/git.rs:52:23
+   |
+52 |     let dot_git = dir.join(".git");
+   |                       ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/scan/git.rs:72:40
+   |
+72 |     let exclude = git_dir.join("info").join("exclude");
+   |                                        ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/scan/git.rs:72:27
+   |
+72 |     let exclude = git_dir.join("info").join("exclude");
+   |                           ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/scan/git.rs:74:33
+   |
+74 |         && is_real_dir(&dot_git.join("info"))
+   |                                 ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/scan/git.rs:124:29
+    |
+124 |     let commondir = git_dir.join("commondir");
+    |                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::PathBuf::push`
+   --> crates/supdoc/src/scan/explicit.rs:187:17
+    |
+187 |         current.push(segment);
+    |                 ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::PathBuf::push`
+   --> crates/supdoc/src/scan/explicit.rs:350:17
+    |
+350 |         current.push(segment);
+    |                 ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::PathBuf::push`
+   --> crates/supdoc/src/scan/explicit.rs:387:17
+    |
+387 |         current.push(component);
+    |                 ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/scan/targets.rs:403:45
+    |
+403 |         if !config.contains(&base.as_path().join(real.join("/"))) {
+    |                                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::PathBuf::push`
+   --> crates/supdoc/src/scan/targets.rs:449:19
+    |
+449 |         directory.push(&name);
+    |                   ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/runner.rs:373:41
+    |
+373 |             var("HOME").map(|home| home.join(".cache"))
+    |                                         ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/runner.rs:388:29
+    |
+388 |         .map(|cache| (cache.join("supdoc/code-blocks/cwd"), cache))
+    |                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/custom.rs:224:29
+    |
+224 |         let absolute = root.join(relative).display().to_string();
+    |                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/code_blocks/rust.rs:50:26
+   |
+50 |         .map(|name| root.join(name))
+   |                          ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/code_blocks/rust.rs:79:26
+   |
+79 |         .map(|name| root.join(name))
+   |                          ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/rust.rs:113:57
+    |
+113 |         let parent = AbsolutePath::new(&cache.as_path().join("emit"))?;
+    |                                                         ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/rust.rs:119:18
+    |
+119 |                 .join(format!("{}-{count}", std::process::id()));
+    |                  ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/rust.rs:131:19
+    |
+131 |         self.path.join("block.rmeta")
+    |                   ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/yaml.rs:211:29
+    |
+211 |             .map(|name| dir.join(name))
+    |                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/yaml.rs:527:53
+    |
+527 |     let parent = AbsolutePath::new(&cache.as_path().join(kind))?;
+    |                                                     ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/yaml.rs:531:14
+    |
+531 |             .join(Hash::digest(text.as_bytes()).to_string()),
+    |              ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/yaml.rs:533:49
+    |
+533 |     let file = AbsolutePath::new(&dir.as_path().join(name))?;
+    |                                                 ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/yaml.rs:967:44
+    |
+967 |     let cwd = AbsolutePath::new(&dir.dir().join("cwd"))
+    |                                            ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+    --> crates/supdoc/src/code_blocks/yaml.rs:1002:33
+     |
+1002 |                 .map(|name| dir.join(name))
+     |                                 ^^^^
+     |
+     = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/toolchain.rs:118:53
+    |
+118 |         .find(|name| std::fs::symlink_metadata(root.join(name)).is_ok())
+    |                                                     ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/toolchain.rs:122:29
+    |
+122 |     match read_inside(&root.join(file), root) {
+    |                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/toolchain.rs:243:34
+    |
+243 |     let text = read_inside(&root.join("Cargo.toml"), root).ok()?;
+    |                                  ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/toolchain.rs:283:23
+    |
+283 |     read_inside(&root.join("Cargo.toml"), root)
+    |                       ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/project.rs:147:21
+    |
+147 |     let file = root.join("Cargo.toml");
+    |                     ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/project.rs:204:31
+    |
+204 |     if lib.is_none() && !root.join("src/lib.rs").is_file() {
+    |                               ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/project.rs:233:24
+    |
+233 |         .map(|dir| dir.join("Cargo.toml"))
+    |                        ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/project.rs:292:37
+    |
+292 |         var("HOME").map(|home| home.join(".cache")),
+    |                                     ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/project.rs:297:63
+    |
+297 |         .map(|cache| (cache.join("supdoc/code-blocks/target").join(&hash), cache))
+    |                                                               ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/project.rs:297:29
+    |
+297 |         .map(|cache| (cache.join("supdoc/code-blocks/target").join(&hash), cache))
+    |                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/code_blocks/cache.rs:95:64
+   |
+95 |         let dir = real_base.join("supdoc").join("code-blocks").join(name);
+   |                                                                ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/code_blocks/cache.rs:95:44
+   |
+95 |         let dir = real_base.join("supdoc").join("code-blocks").join(name);
+   |                                            ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/code_blocks/cache.rs:95:29
+   |
+95 |         let dir = real_base.join("supdoc").join("code-blocks").join(name);
+   |                             ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/cache.rs:191:14
+    |
+191 |             .join(format!(".tmp-{}-{count}", std::process::id()));
+    |              ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/cache.rs:236:18
+    |
+236 |         self.dir.join(key.0.to_string())
+    |                  ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/code_blocks/cache.rs:318:72
+    |
+318 |             return Some(rest.iter().rev().fold(real, |real, part| real.join(part)));
+    |                                                                        ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/args.rs:467:35
+    |
+467 |         Self::new(&self.as_path().join(path.0)).unwrap_or_else(|| self.clone())
+    |                                   ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/project.rs:364:25
+    |
+364 |     match cwd.as_path().join(typed.as_path()).symlink_metadata() {
+    |                         ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::PathBuf::push`
+   --> crates/supdoc/src/cli/skill.rs:319:13
+    |
+319 |         dir.push(component);
+    |             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/skill.rs:623:66
+    |
+623 |                 .map_or_else(|_| real.to_path_buf(), |rest| real.join(rest));
+    |                                                                  ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade/fetch.rs:444:60
+    |
+444 |     let file = match std::fs::File::open(dir.join(&folder).join(name)) {
+    |                                                            ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade/fetch.rs:444:46
+    |
+444 |     let file = match std::fs::File::open(dir.join(&folder).join(name)) {
+    |                                              ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade/install.rs:111:25
+    |
+111 |     let temp_path = dir.join(temp_name());
+    |                         ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade.rs:409:45
+    |
+409 |     fs::canonicalize(cargo_home.join("bin").join(PACKAGE))
+    |                                             ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade.rs:409:33
+    |
+409 |     fs::canonicalize(cargo_home.join("bin").join(PACKAGE))
+    |                                 ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade.rs:825:14
+    |
+825 |             .join(".cargo")
+    |              ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade.rs:888:60
+    |
+888 |     let expected = fs::canonicalize(cargo_home.join("bin").join(PACKAGE)).ok();
+    |                                                            ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade.rs:888:48
+    |
+888 |     let expected = fs::canonicalize(cargo_home.join("bin").join(PACKAGE)).ok();
+    |                                                ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/cli/upgrade.rs:892:48
+    |
+892 |     let record = fs::read_to_string(cargo_home.join(".crates2.json")).map_err(|error| {
+    |                                                ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/trust.rs:89:58
+   |
+89 |                         .map(|home| (home.join(".local").join("state"), "HOME"))
+   |                                                          ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/trust.rs:89:43
+   |
+89 |                         .map(|home| (home.join(".local").join("state"), "HOME"))
+   |                                           ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/trust.rs:92:24
+   |
+92 |         let dir = base.join("supdoc");
+   |                        ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+  --> crates/supdoc/src/trust.rs:95:23
+   |
+95 |             file: dir.join("trusted-roots"),
+   |                       ^^^^
+   |
+   = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/trust.rs:397:36
+    |
+397 |         let path = self.admit(&dir.join("trusted-roots.lock"))?;
+    |                                    ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/trust.rs:582:24
+    |
+582 |         let temp = dir.join(format!(
+    |                        ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/trust.rs:648:27
+    |
+648 |         let dot_git = top.join(".git");
+    |                           ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/trust.rs:671:27
+    |
+671 |         let dot_git = top.join(".git");
+    |                           ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/trust.rs:681:54
+    |
+681 |         let back = Pointer::new(&first_line(&git_dir.join("gitdir"))?)?.resolve_from(&git_dir);
+    |                                                      ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: use of a disallowed method `std::path::Path::join`
+   --> crates/supdoc/src/trust.rs:683:66
+    |
+683 |         let in_worktrees = git_dir.parent() == Some(place.common.join("worktrees").as_path());
+    |                                                                  ^^^^
+    |
+    = note: join through `AbsolutePath::beneath` with a `FixedPath`, or another typed join in `crate::path`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+
+warning: `supdoc` (lib) generated 81 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.16s
